@@ -11,8 +11,17 @@ def hello(name: str = "world") -> str:
     return f"Hello, {cleaned}!"
 
 
+def goodbye(name: str = "world") -> str:
+    """Return a friendly farewell for the given name."""
+    cleaned = name.strip() or "world"
+    return f"Goodbye, {cleaned}!"
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
+    if args and args[0] == "--goodbye":
+        print(goodbye(args[1] if len(args) > 1 else "world"))
+        return 0
     print(hello(args[0] if args else "world"))
     return 0
 
